@@ -1,0 +1,72 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: slfrs-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-slfrs}
+      POSTGRES_USER: ${POSTGRES_USER:-slfrs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-slfrs}
+    volumes:
+      - slfrs-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-slfrs} -d ${POSTGRES_DB:-slfrs}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - slfrs-net
+
+  backend:
+    build:
+      context: ./backend
+    image: slfrs-assistant-backend:latest
+    container_name: slfrs-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-slfrs}:${POSTGRES_PASSWORD:-slfrs}@db:5432/${POSTGRES_DB:-slfrs}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - slfrs-net
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Baked into the client bundle; must point at the host-mapped backend port.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    image: slfrs-assistant-frontend:latest
+    container_name: slfrs-frontend
+    restart: unless-stopped
+    environment:
+      # Browser uses this (same as the build arg above).
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+      # Server components (running inside the container) reach the backend via
+      # the docker network.
+      INTERNAL_API_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - slfrs-net
+
+networks:
+  slfrs-net:
+    driver: bridge
+
+volumes:
+  slfrs-pgdata:

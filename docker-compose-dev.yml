@@ -1,0 +1,98 @@
+# Development docker compose stack.
+#
+# Differences from docker-compose.yml:
+#   - The DB port (5432) is exposed on the host so you can connect with pgAdmin
+#     / DBeaver / psql.
+#   - Backend runs `uvicorn --reload` and bind-mounts ./backend/app so code
+#     changes are picked up live.
+#   - Frontend uses the multi-stage Dockerfile's `deps` target (node_modules
+#     only) and runs `next dev` with the source bind-mounted, so HMR works.
+#
+# Run with:
+#   docker compose -f docker-compose-dev.yml up --build
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: slfrs-db-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-slfrs}
+      POSTGRES_USER: ${POSTGRES_USER:-slfrs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-slfrs}
+    ports:
+      # Override on the host with DB_HOST_PORT if 5432 is already in use.
+      - "${DB_HOST_PORT:-5432}:5432"
+    volumes:
+      - slfrs-pgdata-dev:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-slfrs} -d ${POSTGRES_DB:-slfrs}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - slfrs-net-dev
+
+  backend:
+    build:
+      context: ./backend
+    image: slfrs-assistant-backend:dev
+    container_name: slfrs-backend-dev
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-slfrs}:${POSTGRES_PASSWORD:-slfrs}@db:5432/${POSTGRES_DB:-slfrs}
+      PYTHONUNBUFFERED: "1"
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --reload
+    volumes:
+      - ./backend/app:/app/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - slfrs-net-dev
+
+  frontend:
+    build:
+      context: ./frontend
+      target: deps
+    image: slfrs-assistant-frontend:dev
+    container_name: slfrs-frontend-dev
+    restart: unless-stopped
+    working_dir: /app
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+      INTERNAL_API_URL: http://backend:8000
+      NEXT_TELEMETRY_DISABLED: "1"
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+    command: ["npx", "next", "dev", "-H", "0.0.0.0", "-p", "3000"]
+    volumes:
+      - ./frontend:/app
+      # Keep node_modules and .next from the image, don't let the host bind
+      # mount shadow them.
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - slfrs-net-dev
+
+networks:
+  slfrs-net-dev:
+    driver: bridge
+
+volumes:
+  slfrs-pgdata-dev:
