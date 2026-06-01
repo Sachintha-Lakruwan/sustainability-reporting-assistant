@@ -1,0 +1,54 @@
+id,section,requirement,explanation
+GOV_001,governance,Identify the governance body or individuals responsible for oversight of sustainability-related risks and opportunities,Disclose the board committee or individuals responsible for sustainability oversight.
+GOV_002,governance,Describe how sustainability responsibilities are reflected in mandates role descriptions and policies,Explain how governance responsibilities are formally assigned.
+GOV_003,governance,Explain how appropriate skills and competencies are developed for sustainability oversight,Describe training expertise and competency development processes.
+GOV_004,governance,Describe how often governance bodies are informed about sustainability risks and opportunities,State reporting frequency and communication mechanisms.
+GOV_005,governance,Explain how sustainability risks and opportunities are considered in strategy transactions and risk management decisions,Describe integration into decision-making processes.
+GOV_006,governance,Describe oversight of sustainability-related targets and performance metrics,Explain target monitoring and remuneration linkage if applicable.
+GOV_007,governance,Describe management's role in monitoring and overseeing sustainability risks and opportunities,Explain management responsibilities.
+GOV_008,governance,Describe delegated management positions or committees and oversight mechanisms,Explain governance structure below board level.
+GOV_009,governance,Describe controls and procedures used by management to oversee sustainability risks and opportunities,Explain internal controls and integration with business functions.
+
+STR_001,strategy,Describe sustainability-related risks and opportunities that may affect the entity's prospects,Identify significant sustainability risks and opportunities.
+STR_002,strategy,Specify short medium and long-term horizons for sustainability-related risks and opportunities,Define relevant planning horizons.
+STR_003,strategy,Explain how short medium and long-term horizons are defined,Link horizons to strategic planning.
+STR_004,strategy,Describe current and anticipated effects on the business model and value chain,Explain operational impacts.
+STR_005,strategy,Describe where sustainability-related risks and opportunities are concentrated in the value chain,Identify locations assets or activities affected.
+STR_006,strategy,Explain how the entity has responded or plans to respond to sustainability-related risks and opportunities,Describe strategic actions.
+STR_007,strategy,Report progress against previously disclosed sustainability plans,Provide quantitative and qualitative progress information.
+STR_008,strategy,Describe trade-offs considered in sustainability-related decision making,Explain balancing of competing objectives.
+STR_009,strategy,Describe current financial effects of sustainability-related risks and opportunities,Explain impacts on financial position performance and cash flows.
+STR_010,strategy,Describe anticipated financial effects over the short medium and long term,Provide future financial implications.
+STR_011,strategy,Describe investment disposal and funding plans related to sustainability strategy,Explain capital allocation and funding approach.
+STR_012,strategy,Describe expected impacts on future financial performance and cash flows,Provide forward-looking financial assessment.
+STR_013,strategy,Describe the resilience of the business model and strategy to sustainability-related risks,Explain resilience assessment and methodology.
+
+RM_001,risk_management,Describe processes used to identify sustainability-related risks,Explain risk identification methodology.
+RM_002,risk_management,Describe processes used to assess sustainability-related risks,Explain risk assessment methodology.
+RM_003,risk_management,Describe processes used to prioritise sustainability-related risks,Explain prioritisation criteria.
+RM_004,risk_management,Describe processes used to monitor sustainability-related risks,Explain monitoring activities.
+RM_005,risk_management,Describe data sources inputs and parameters used in risk assessment,Identify information sources and scope.
+RM_006,risk_management,Describe use of scenario analysis in identifying sustainability-related risks,Explain scenario-based assessments.
+RM_007,risk_management,Describe how likelihood magnitude and nature of risks are assessed,Explain evaluation criteria.
+RM_008,risk_management,Describe how sustainability risks are prioritised relative to other risks,Explain prioritisation framework.
+RM_009,risk_management,Describe changes made to risk management processes compared with previous reporting periods,Explain process improvements.
+RM_010,risk_management,Describe processes used to identify assess prioritise and monitor sustainability-related opportunities,Explain opportunity management methodology.
+RM_011,risk_management,Describe integration of sustainability risk management into enterprise risk management,Explain integration with overall risk framework.
+
+MT_001,metrics_targets,Disclose metrics required by applicable sustainability disclosure standards,Provide mandatory metrics.
+MT_002,metrics_targets,Disclose metrics used to monitor sustainability-related risks and opportunities,Provide internal monitoring metrics.
+MT_003,metrics_targets,Disclose metrics used to measure performance against sustainability objectives,Provide performance indicators.
+MT_004,metrics_targets,Identify the source of externally sourced metrics,Provide source references.
+MT_005,metrics_targets,Explain how entity-developed metrics are defined,Provide metric definitions.
+MT_006,metrics_targets,Specify whether metrics are absolute relative or qualitative measures,Describe metric type.
+MT_007,metrics_targets,Disclose whether metrics are validated by a third party,Provide assurance information.
+MT_008,metrics_targets,Describe metric calculation methods assumptions and limitations,Provide methodology details.
+MT_009,metrics_targets,Disclose sustainability-related targets,Provide target information.
+MT_010,metrics_targets,Identify metrics used to measure progress toward targets,Explain target tracking metrics.
+MT_011,metrics_targets,Disclose quantitative or qualitative target values,Provide actual target values.
+MT_012,metrics_targets,Disclose target periods and timelines,Specify target duration.
+MT_013,metrics_targets,Disclose baseline periods used for target measurement,Provide reference year.
+MT_014,metrics_targets,Disclose milestones and interim targets,Provide intermediate objectives.
+MT_015,metrics_targets,Disclose performance against targets and trend analysis,Explain progress and trends.
+MT_016,metrics_targets,Disclose revisions made to targets and reasons for revisions,Explain target changes.
+MT_017,metrics_targets,Ensure metric definitions and calculations remain consistent over time,Describe consistency approach.
